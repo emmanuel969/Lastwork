@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>classic Appliance</title>
+</head>
+<body>
+    <div class="cta">
+        <ul>
+            <li><a href="index.html" class="btn"> Home</a></li>
+            <li><a href="home.html" class="btn"> features</a></li>
+            <li><a href="sign up .html" class="btn">sign up</a></li>
+            <li><a href="contact.html" class="btn">contact us</a></li>
+        </ul>
+    </div>
+    <div class="form-container">
+        <form>
+            <h2>Sign Up</h2>
+            <label for="username">Username:</label><br>
+            <input type="text" id="username" name="username" required><br><br>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" required><br><br>
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password" required><br><br>
+            <button type="submit">Register</button>
+        </form>
+    </div>
+</body>
+<style>
+    body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(120deg, #f6f7fb 0%, #e0e7ff 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .cta {
+        width: 100%;
+        background: #fff;
+        padding: 12px 0;
+        box-shadow: 0 2px 8px rgba(16,24,40,0.1);
+    }
+    .cta ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+    }
+    .cta ul li {
+        margin: 0 15px;
+    }
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background: linear-gradient(90deg, #6366f1 60%, #818cf8 100%);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 4px 16px rgba(99,102,241,0.13);
+        transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover {
+        background: linear-gradient(90deg, #4f46e5 60%, #6366f1 100%);
+        box-shadow: 0 6px 20px rgba(99,102,241,0.2);
+    }
+    .form-container {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 8px 32px rgba(99,102,241,0.10), 0 1.5px 6px rgba(16,24,40,0.08);
+        padding: 36px;
+        max-width: 400px;
+        width: 100%;
+        margin-top: 40px;
+    }
+    h2 {
+        color: #6366f1;
+        margin-bottom: 24px;
+    }
+    label {
+        display: block;
+        margin-bottom: 8px;
+        color: #374151;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+</style>
+</html>

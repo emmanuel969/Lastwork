@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>4‑Card Product Gallery — Light / Dark</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --text: #e6eef7;
+      --accent: #7c5cff;
+      --glass: rgba(255,255,255,0.04);
+      --radius: 14px;
+      --gap: 20px;
+    }
+    [data-theme='light']{
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --muted: #50606f;
+      --text: #0b1220;
+      --accent: #6b46ff;
+      --glass: rgba(11,18,32,0.04);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial;
+      background:linear-gradient(180deg,var(--bg),color-mix(in srgb, var(--bg) 85%, transparent));
+      color:var(--text);padding:48px;display:flex;align-items:flex-start;justify-content:center;
+    }
+
+    .container{max-width:1100px;width:100%}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    .controls{display:flex;gap:10px;align-items:center}
+    .toggle{
+      background:var(--card);border:1px solid color-mix(in srgb, var(--text) 10%, transparent);padding:6px;border-radius:999px;display:flex;gap:6px;align-items:center
+    }
+    .toggle button{background:transparent;border:0;padding:6px 10px;border-radius:999px;color:var(--muted);cursor:pointer}
+    .toggle button.active{background:linear-gradient(90deg,var(--accent) 0%, color-mix(in srgb,var(--accent) 60%, transparent) 100%);color:white}
+
+    /* Gallery grid */
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+    @media (max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:520px){.grid{grid-template-columns:1fr}}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);overflow:hidden;position:relative;box-shadow:0 6px 18px rgba(2,6,23,0.45);
+      transform:translateY(12px);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.2,1),opacity .6s ease;
+    }
+    .card.visible{transform:none;opacity:1}
+
+    .media{position:relative;height:220px;background:linear-gradient(180deg,rgba(0,0,0,0.05),transparent);overflow:hidden}
+    .media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+
+    .card:hover img{transform:scale(1.08) translateY(-6px)}
+
+    .badge{position:absolute;left:12px;top:12px;padding:8px 10px;border-radius:10px;background:var(--glass);backdrop-filter: blur(6px);font-weight:600;font-size:12px;color:var(--text)}
+
+    .content{padding:16px 16px 20px}
+    .title{font-weight:700;margin:0 0 6px;font-size:15px}
+    .desc{margin:0;font-size:13px;color:var(--muted)}
+
+    .meta{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+    .price{font-weight:800}
+    .cta{
+      display:inline-flex;align-items:center;gap:8px;border:0;padding:10px 12px;border-radius:12px;font-weight:700;background:linear-gradient(90deg,var(--accent) 0%, color-mix(in srgb,var(--accent) 60%, transparent) 100%);color:white;cursor:pointer;box-shadow:0 6px 14px rgba(75,50,200,0.12);
+    }
+
+    /* Hover overlay */
+    .overlay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:18px;pointer-events:none}
+    .overlay .cart{pointer-events:auto;background:linear-gradient(90deg,var(--accent) 0%, color-mix(in srgb,var(--accent) 50%, transparent) 100%);border:0;padding:10px 14px;border-radius:999px;color:white;font-weight:700;transform:translateY(20px);opacity:0;transition:all .28s cubic-bezier(.2,.9,.2,1)}
+    .card:hover .overlay .cart{transform:none;opacity:1}
+
+    /* subtle glass line */
+    .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.02),transparent)}
+
+    /* accessibility */
+    :focus{outline:2px solid color-mix(in srgb,var(--accent) 40%, transparent);outline-offset:3px}
+
+    /* Motion reduction */
+    @media (prefers-reduced-motion: reduce){
+      .card,.card:hover img,.overlay .cart{transition:none}
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="container">
+    <div class="cta">
+        <ul>
+            <li><a href="index.html" class="btn"> Home</a></li>
+            <li><a href="home.html" class="btn"> features</a></li>
+            <li><a href="sign up .html" class="btn">sign up</a></li>
+            <li><a href="contact.html" class="btn">contact us</a></li>
+        </ul>
+    </div>
+    <header>
+      <div>
+        <h1>Featured products</h1>
+        <p class="lead">A clean 4‑card gallery with hover reveal, theme toggle, and fade‑in entrance animations.</p>
+      </div>
+      <div class="controls">
+        <div class="toggle" role="tablist" aria-label="Theme toggle">
+          <button id="lightBtn" aria-pressed="false">Light</button>
+          <button id="darkBtn" class="active" aria-pressed="true">Dark</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid" id="gallery">
+
+        <!-- Card 1 -->
+        <article class="card" tabindex="0">
+          <div class="media">
+            <img src="headphone.webp" alt="Minimal white headphones on table">
+            <div class="badge">New</div>
+            <div class="overlay"><button class="cart" aria-label="Buy Headphones">Add to cart</button></div>
+          </div>
+          <div class="content">
+            <h3 class="title">Aero Headphones</h3>
+            <p class="desc">Lightweight over-ear headphones with noise reduction for long listening sessions.</p>
+            <div class="meta">
+              <div class="price">$129</div>
+              <button class="cta" aria-label="View Aero Headphones">View</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card" tabindex="0">
+          <div class="media">
+            <img src="image.png" alt="Stylish smartwatch on display">
+            <div class="badge">Bestseller</div>
+            <div class="overlay"><button class="cart" aria-label="Buy Smartwatch">Add to cart</button></div>
+          </div>
+          <div class="content">
+            <h3 class="title">Lumen Smartwatch</h3>
+            <p class="desc">Sleek fitness watch with heart monitor, GPS and a vivid OLED display.</p>
+            <div class="meta">
+              <div class="price">$199</div>
+              <button class="cta" aria-label="View Lumen Smartwatch">View</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card" tabindex="0">
+          <div class="media">
+            <img src="coffee maker.webp" alt="Modern coffee maker on counter">
+            <div class="badge">Limited</div>
+            <div class="overlay"><button class="cart" aria-label="Buy Coffee Maker">Add to cart</button></div>
+          </div>
+          <div class="content">
+            <h3 class="title">BrewPro 3000</h3>
+            <p class="desc">Semi‑automatic coffee maker with precise temp control for barista‑style espresso.</p>
+            <div class="meta">
+              <div class="price">$349</div>
+              <button class="cta" aria-label="View BrewPro 3000">View</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card" tabindex="0">
+          <div class="media">
+            <img src="hand sanitizer.png" alt="Compact camera on surface">
+            <div class="badge">Featured</div>
+            <div class="overlay"><button class="cart" aria-label="Buy Camera">Add to cart</button></div>
+          </div>
+          <div class="content">
+            <h3 class="title">Nexa Compact</h3>
+            <p class="desc">Mirrorless compact camera with 4K recording and fast autofocus for creators.</p>
+            <div class="meta">
+              <div class="price">$699</div>
+              <button class="cta" aria-label="View Nexa Compact">View</button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+    <div class="cta">
+        <a href="index.html" class="btn">Back to Landing Page</a>
+    </div>
+    <style>
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(90deg, #6366f1 60%, #818cf8 100%);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 4px 16px rgba(99,102,241,0.13);
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover, .btn:focus {
+            background: linear-gradient(90deg, #818cf8 60%, #6366f1 100%);
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 24px rgba(99,102,241,0.18);
+        }
+         .cta ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+    }
+    .cta ul li {
+        margin: 5px;
+    }
+    </style>
+  </div>
+
+  <script>
+    // Theme toggle
+    const lightBtn = document.getElementById('lightBtn');
+    const darkBtn = document.getElementById('darkBtn');
+    const root = document.body;
+
+    function setTheme(theme){
+      root.setAttribute('data-theme', theme);
+      lightBtn.classList.toggle('active', theme === 'light');
+      darkBtn.classList.toggle('active', theme === 'dark');
+      lightBtn.setAttribute('aria-pressed', theme === 'light');
+      darkBtn.setAttribute('aria-pressed', theme === 'dark');
+      try{localStorage.setItem('site-theme', theme)}catch(e){}
+    }
+
+    lightBtn.addEventListener('click', ()=>setTheme('light'));
+    darkBtn.addEventListener('click', ()=>setTheme('dark'));
+
+    // persist theme
+    try{
+      const saved = localStorage.getItem('site-theme');
+      if(saved) setTheme(saved);
+    }catch(e){}
+
+    // Fade-in animations using IntersectionObserver
+    const cards = document.querySelectorAll('.card');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          // stagger: small delay per card
+          entry.target.style.transitionDelay = (Array.from(cards).indexOf(entry.target) * 70)+'ms';
+          io.unobserve(entry.target);
+        }
+      })
+    },{threshold:0.12});
+
+    cards.forEach(c=>io.observe(c));
+
+    // Keyboard support for Add to cart (Enter on focused card triggers its cart button)
+    document.querySelectorAll('.card').forEach(card=>{
+      card.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter'){
+          const btn = card.querySelector('.overlay .cart');
+          if(btn) btn.click();
+        }
+      })
+    });
+
+    // Demo: cart button click
+    document.querySelectorAll('.cart').forEach(b=>b.addEventListener('click',(e)=>{
+      e.stopPropagation();
+      const txt = e.currentTarget.closest('.card').querySelector('.title').textContent;
+      // simple toast
+      const t = document.createElement('div');
+      t.textContent = `Added ${txt} — demo only`;
+      t.style.position='fixed';t.style.right='20px';t.style.bottom='20px';t.style.background='var(--card)';t.style.padding='10px 14px';t.style.borderRadius='10px';t.style.boxShadow='0 6px 18px rgba(2,6,23,0.4)';t.style.color='var(--text)';t.style.zIndex=9999;document.body.appendChild(t);
+      setTimeout(()=>t.remove(),1500);
+    }));
+
+  </script>
+</body>
+</html>
